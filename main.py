@@ -1,66 +1,61 @@
-"""Copy the finished birthday-surprise image where the judge reads it.
+#!/usr/bin/env python3
+"""Copy entry.png to the output directory for grading.
 
-The picture itself is committed next to this file as entry.png
-(1024x1024). This program only delivers it, using the standard
-library alone so it runs in a bare sandbox.
+Stdlib only, no network. Looks for the image next to this script first,
+then in the current working directory. Writes to $MAKEFUN_OUTPUT_DIR
+when set, and also tries /output and ./output when they are writable.
+Exits non-zero only if the source is missing or no target is writable.
 """
-
 import os
 import shutil
-import struct
-from pathlib import Path
-
-HERE = Path(__file__).resolve().parent
-SOURCE = HERE / "entry.png"
-EXPECTED = (1024, 1024)
-MAX_BYTES = 1024 * 1024
+import sys
 
 
-def check_image(path):
-    """Refuse to ship anything but a 1024x1024 PNG under 1 MiB."""
-    data = path.read_bytes()
-    if len(data) > MAX_BYTES:
-        raise SystemExit(f"entry.png is {len(data)} bytes, over the 1 MiB gate")
-    if data[:8] != b"\x89PNG\r\n\x1a\n" or data[12:16] != b"IHDR":
-        raise SystemExit("entry.png is not a PNG")
-    width, height = struct.unpack(">II", data[16:24])
-    if (width, height) != EXPECTED:
-        raise SystemExit(f"entry.png is {width}x{height}, expected 1024x1024")
-
-
-def destinations():
-    seen = []
-    env_dir = os.environ.get("MAKEFUN_OUTPUT_DIR")
-    candidates = []
-    if env_dir:
-        candidates.append(Path(env_dir))
-    candidates.append(Path("/output"))
-    candidates.append(Path.cwd() / "output")
-    candidates.append(HERE / "output")
-    for cand in candidates:
-        if cand not in seen:
-            seen.append(cand)
-    return seen
+def find_entry():
+    here = os.path.dirname(os.path.abspath(__file__))
+    for candidate in (os.path.join(here, "entry.png"),
+                      os.path.join(os.getcwd(), "entry.png")):
+        if os.path.isfile(candidate):
+            return candidate
+    return None
 
 
 def main():
-    if not SOURCE.is_file():
-        raise SystemExit(f"missing {SOURCE}")
-    check_image(SOURCE)
+    src = find_entry()
+    if src is None:
+        print("entry.png not found", file=sys.stderr)
+        return 1
+
+    targets = []
+    env_dir = os.environ.get("MAKEFUN_OUTPUT_DIR")
+    if env_dir:
+        targets.append(env_dir)
+    targets.extend(["/output", os.path.join(os.getcwd(), "output")])
+
     written = []
-    for folder in destinations():
+    seen = set()
+    for target in targets:
+        real = os.path.realpath(target)
+        if real in seen:
+            continue
+        seen.add(real)
         try:
-            folder.mkdir(parents=True, exist_ok=True)
-            target = folder / "entry.png"
-            if target.resolve() != SOURCE.resolve():
-                shutil.copyfile(SOURCE, target)
-            written.append(str(target))
+            os.makedirs(target, exist_ok=True)
+            dest = os.path.join(target, "entry.png")
+            if os.path.realpath(dest) != os.path.realpath(src):
+                shutil.copyfile(src, dest)
+            written.append(dest)
         except OSError:
             continue
+
     if not written:
-        raise SystemExit("no writable output folder")
-    print("wrote", ", ".join(written))
+        print("could not write entry.png to any output directory",
+              file=sys.stderr)
+        return 1
+    for dest in written:
+        print("wrote", dest)
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

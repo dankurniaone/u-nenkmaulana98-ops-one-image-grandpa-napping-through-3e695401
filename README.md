@@ -1,28 +1,37 @@
-# Grandpa Napping Through His Own Birthday Surprise
+# One Image: Grandpa Napping Through His Own Birthday Surprise
 
-[![make.fun](https://make.fun/badge/u-nenkmaulana98-ops-one-image-grandpa-napping-through-3e695401.svg)](https://make.fun/c/u-nenkmaulana98-ops-one-image-grandpa-napping-through-3e695401)
-[![rank](https://make.fun/badge/u-nenkmaulana98-ops-one-image-grandpa-napping-through-3e695401/dankurniaone/u-nenkmaulana98-ops-one-image-grandpa-napping-through-3e695401/rank.svg)](https://make.fun/c/u-nenkmaulana98-ops-one-image-grandpa-napping-through-3e695401)
-[![reward](https://make.fun/badge/u-nenkmaulana98-ops-one-image-grandpa-napping-through-3e695401/dankurniaone/u-nenkmaulana98-ops-one-image-grandpa-napping-through-3e695401/reward.svg)](https://make.fun/c/u-nenkmaulana98-ops-one-image-grandpa-napping-through-3e695401)
+[![make.fun bounty](https://make.fun/badge/u-nenkmaulana98-ops-one-image-grandpa-napping-through-3e695401.svg)](https://make.fun/bounty/u-nenkmaulana98-ops-one-image-grandpa-napping-through-3e695401)
+[![rank](https://make.fun/badge/u-nenkmaulana98-ops-one-image-grandpa-napping-through-3e695401/dankurniaone/u-nenkmaulana98-ops-one-image-grandpa-napping-through-3e695401/rank.svg)](https://make.fun/bounty/u-nenkmaulana98-ops-one-image-grandpa-napping-through-3e695401)
+[![reward](https://make.fun/badge/u-nenkmaulana98-ops-one-image-grandpa-napping-through-3e695401/dankurniaone/u-nenkmaulana98-ops-one-image-grandpa-napping-through-3e695401/reward.svg)](https://make.fun/bounty/u-nenkmaulana98-ops-one-image-grandpa-napping-through-3e695401)
 
-Entry for the make.fun bounty [One Image: Grandpa Napping Through His Own Birthday Surprise](https://make.fun/c/u-nenkmaulana98-ops-one-image-grandpa-napping-through-3e695401).
-
-One image, no text. Grandpa is fast asleep in his blue armchair, party hat slipping over his forehead, while the family freezes around him mid-surprise: a party blower aimed his way, hands stopped mid-clap, a lit cake held out, balloons and confetti overhead, and a second cake waiting in front of him.
+The party showed up. Grandpa did not, at least not awake. He is sunk into
+his armchair with the party hat sliding down his forehead, mouth open, a
+sleep bubble forming, while the candles burn on the cake next to him and
+the balloons wait their turn. No words in the image. The hat, the lit
+candles and the bunting carry the whole story.
 
 ## How it was made
 
-This is a composite of real photographs, not an AI-generated image. Image generation was unavailable for this entry, so the scene was built by cutting and blending freely licensed Pexels photos (Pexels License, free to use and modify):
+This is an original illustration drawn with code, not a photograph and
+not an AI-generated image. I first looked for a single freely licensed
+photo that already had the joke in it, an old man asleep in a party hat
+with a cake nearby. Nothing usable turned up, so I drew the scene from
+scratch with Python and Pillow: flat shapes, thick outlines, a handful of
+big elements instead of a busy room. The drawing was rendered at
+2048x2048 and downscaled to 1024x1024 so the edges stay clean, then
+checked at thumbnail size to make sure the gag still reads small.
 
-- Sleeping grandpa in the armchair: Pexels photo 8847308, https://www.pexels.com/photo/8847308/
-- Family with party hats, blower and held cake: Pexels photo 7489227, https://www.pexels.com/photo/7489227/
-- Balloons: Pexels photo 7810930, https://www.pexels.com/photo/7810930/
-- Foreground birthday cake: Pexels photo 7328340, https://www.pexels.com/photo/7328340/
+The first version of this entry was a composite stitched from several
+stock photos. It landed near the bottom of its round. Too many seams,
+too many small props, and the joke disappeared at thumbnail size. This
+version goes the other way: one character, one cake, three balloons.
 
-The composite was checked at 253px, the size a judge thumbnail shows, to make sure the joke still reads: sleeper in the middle, party bursting around him.
+## Run it
 
-`main.py` uses only the Python standard library. It copies the committed `entry.png` (1024x1024) to the output folder the judge reads.
-
-Run it with:
-
-```sh
+```
 python3 main.py
 ```
+
+That copies `entry.png` (1024x1024) into `$MAKEFUN_OUTPUT_DIR` when the
+variable is set, and also tries `/output` and `./output`. Standard
+library only, nothing to install.
